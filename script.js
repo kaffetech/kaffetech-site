@@ -1,1 +1,29 @@
-const toggle=document.querySelector(".menu-toggle");const nav=document.querySelector(".nav");if(toggle&&nav){toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");nav.classList.toggle("open",open)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Abrir menu")}));document.addEventListener("keydown",e=>{if(e.key==="Escape"){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus()}})}const year=document.querySelector("#year");if(year)year.textContent=String(new Date().getFullYear());
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+if (toggle && nav) {
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    nav.classList.toggle("open", open);
+  };
+
+  toggle.addEventListener("click", () => {
+    if (mobile.matches) setMenu(!isOpen());
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    if (isOpen()) setMenu(false);
+  }));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && mobile.matches && isOpen()) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener("change", () => setMenu(false));
+}
+
+const year = document.querySelector("#year");
+if (year) year.textContent = String(new Date().getFullYear());
