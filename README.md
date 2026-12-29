@@ -1,23 +1,11 @@
 # KaffeTech Site
 
-Site oficial da KaffeTech - Soluções em Tecnologia
+Site institucional da KaffeTech (Belém, PA) — página estática, sem backend.
 
-## Recursos do Site
-- Design responsivo
-- Seção de serviços destacada
-- Botões de ação flutuantes
-- Efeitos de hover suaves
-- Cores temáticas de café
+- `index.html`, `styles.css`, `script.js`: layout 2027 (ver `README-2027.md`).
+- `og-image.jpg`: imagem de compartilhamento (1200×630).
+- `favicon.svg`, `robots.txt`, `sitemap.xml`, `_headers` (Cloudflare Pages), `CNAME` (GitHub Pages).
 
-## Como usar
-1. Clone este repositório
-2. Adicione as imagens na pasta do projeto:
-   - `hero-bg.jpg` (1920x1080)
-   - `cta-bg.jpg` (1920x1080)
-3. Abra o arquivo `index.html` no navegador
+Prévia local: `python3 -m http.server 8000` e abra http://localhost:8000.
 
-## Imagens Sugeridas
-Baixe as imagens abaixo e adicione ao seu projeto:
-
-- [Hero Background](https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80)
-- [CTA Background](https://images.unsplash.com/photo-1458819714733-e5ab3d536722?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80)
+Publicação somente após aprovação do João; não alterar DNS/domínio sem homologação.
